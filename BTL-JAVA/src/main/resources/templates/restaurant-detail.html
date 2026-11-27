@@ -53,38 +53,15 @@
         if (!dirBtn) return;
 
         // Lấy tọa độ từ sessionStorage (nếu bạn đã bấm "Dùng vị trí của tôi" ở trang chủ)
-        // Nếu chưa, lấy tọa độ mặc định từ thẻ body của trang chủ hoặc cấu hình sẵn
+        // Nếu chưa, lấy tọa độ mặc định của PTIT Hà Đông
         const savedLat = sessionStorage.getItem('user_lat');
         const savedLng = sessionStorage.getItem('user_lng');
 
-        // Hoặc nếu bạn muốn dùng tọa độ mặc định của Hà Nội / cấu hình chung (ví dụ: 20.98, 105.78 hoặc lấy từ server)
-        const originLat = savedLat || '20.96667'; 
-        const originLng = savedLng || '105.78333';
+        const originLat = savedLat || '20.9809'; 
+        const originLng = savedLng || '105.7874';
 
-        // Lấy sẵn link hiện tại (đã có destination)
-        const currentHref = dirBtn.getAttribute('href');
-        
         // Gắn thêm tham số &origin=... vào đường dẫn Google Maps
-        dirBtn.setAttribute('href', currentHref + '&origin=' + originLat + ',' + originLng);
-    });
-</script>
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
-        const dirBtn = document.getElementById('dirBtn');
-        if (!dirBtn) return;
-
-        // Lấy tọa độ từ sessionStorage (nếu bạn đã bấm "Dùng vị trí của tôi" ở trang chủ)
-        // Nếu chưa, lấy tọa độ mặc định từ thẻ body của trang chủ hoặc cấu hình sẵn
-        const savedLat = sessionStorage.getItem('user_lat');
-        const savedLng = sessionStorage.getItem('user_lng');
-
-        const originLat = savedLat || '20.978'; 
-        const originLng = savedLng || '105.787';
-
-        // Lấy sẵn link hiện tại (đã có destination)
         const currentHref = dirBtn.getAttribute('href');
-        
-        // Gắn thêm tham số &origin=... vào đường dẫn Google Maps
         dirBtn.setAttribute('href', currentHref + '&origin=' + originLat + ',' + originLng);
     });
 </script>

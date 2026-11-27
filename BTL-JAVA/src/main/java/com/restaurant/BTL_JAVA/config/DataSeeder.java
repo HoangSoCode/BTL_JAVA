@@ -34,10 +34,9 @@ public class DataSeeder implements CommandLineRunner {
  
     @Override
     public void run(String... args) throws Exception {
-        repository.deleteAll();
-        //if (repository.count() > 0) {
-        //    return;
-        //}
+        if (repository.count() > 0) {
+            return;
+        }
         List<Seed> seeds = List.of(
         new Seed("Phở Gia Truyền Bát Đàn", "Món Việt", "49 P.Bát Đàn, Phố cổ Hà Nội, Hoàn Kiếm", 55_000, 70_000, 4.3, 21.0336, 105.8450, "06:00 - 11:00 && 17:00 - 21:30", "Phở bò nước trong, thịt mềm, hành chần thơm, đông khách buổi sáng.", "/images/pho-gia-truyen-bat-dan.jpg", "0438 286 574"),
         new Seed("Bún Chả Số 1 Hàng Mành", "Món Việt", "1.P Hàng Mành, Phố cổ Hà Nội,Hoàn Kiếm", 70_000, 120_000, 3.0, 21.0322493, 105.8482095, "08:00 - 22:00", "Bún chả nướng than hoa, nem cua bể giòn rụm.", "/images/bun-cha-hang-manh.jpg", "0329 578 797"),
@@ -73,7 +72,7 @@ public class DataSeeder implements CommandLineRunner {
         new Seed("Nhà Hàng Cá Tầm Nga", "Lẩu", "Khu D, Lô D36 Geleximco, Lê Trọng Tấn, Dương Nội", 170_000, 290_000, 5.0, 20.9854, 105.748, "09:00 - 22:00", "Lẩu cá tầm măng chua, cá tươi nuôi tại bể.", "/images/nha-hang-ca-tam-nga.jpg", "0985 335 665"),
         new Seed("Gà Tươi Phạm Xá", "Món Việt", "HUD Vân Canh/25 Trịnh Văn Bô, Khu Chung Cư Number One, Sơn Đồng", 130_000, 260_000, 3.5, 21.0352, 105.7327, "Open 24 hours", "Gà đồi nướng, xôi nếp nương, không gian vườn rộng.", "/images/ga-tuoi-pham-xa.jpg", "0985 157 078"),
         new Seed("Nướng Ngói Số 1", "Món Việt", "36 P.Quảng Bá, Tây Hồ", 100_000, 220_000, 4.4, 21.0664, 105.8229, "17:00 - 23:00", "Thịt nướng ngói, rau rừng, dành cho nhóm bạn.", "/images/nuong-ngoi-so-1.jpg", "0000 000 001"),
-        new Seed("Nhà Sàn Trên Hồ", "Hải sản", "7 Ngọc Hồi, Hoài Đức", 120_000, 300_000, 3.7, 20.9648, 105.8415, "07:00 - 23:30", "Cá sông nướng riềng mẻ, canh cá rau cần.", "/images/nha-san-tren-ho.jpg", "0978 273 023"),
+        new Seed("Nhà Sàn Trên Hồ", "Hải sản", "7 Ngọc Hồi, Hoàng Liệt, Hoàng Mai", 120_000, 300_000, 3.7, 20.9648, 105.8415, "07:00 - 23:30", "Cá sông nướng riềng mẻ, canh cá rau cần.", "/images/nha-san-tren-ho.jpg", "0978 273 023"),
         new Seed("Quán Nướng Rặng Tre Long", "Món Việt", "239 Đào Duy Tùng, Đài Bi, Đông Anh", 140_000, 280_000, 4.0, 21.1325, 105.8622, "10:00 - 22:00", "Nổi tiếng với thịt nướng tẩm ướp truyền thống ăn kèm bún cháy Mạch Tràng giòn rụm, giá bình dân và không gian sân vườn thoáng mát.", "/images/quan-nuong-rang-tre-long.jpg", "0981 526 368")
 );
  

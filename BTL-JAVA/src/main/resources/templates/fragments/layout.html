@@ -5,13 +5,28 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title th:text="${title} + ' · Ăngìxemđi'">Ăngìxemđi</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/style.css?v=6}">
 </head>
 <body>
 <header class="site-header" th:fragment="header">
     <div class="container header-inner">
         <a class="brand" th:href="@{/}"><span class="brand-icon">🍜</span> Ăngìxemđi</a>
-        <span class="tagline">Tìm quán ngon gần bạn, đúng túi tiền</span>
+        
+        <div class="header-right">
+            <span class="tagline">Tìm quán ngon gần bạn, đúng túi tiền</span>
+        
+            <!-- Hiển thị khi chưa đăng nhập -->
+            <div th:if="${session.loggedUser == null}" class="user-menu">
+                <a th:href="@{/login}" class="btn btn-outline btn-sm">Đăng nhập</a>
+                <a th:href="@{/register}" class="btn btn-primary btn-sm">Đăng ký</a>
+            </div>
+
+            <!-- Hiển thị khi đã đăng nhập -->
+            <div th:if="${session.loggedUser != null}" class="user-menu">
+                <span class="user-badge">👤 <strong th:text="${session.loggedUser}"></strong></span>
+                <a th:href="@{/logout}" class="btn btn-outline btn-sm">Đăng xuất</a>
+            </div>
+        </div>
     </div>
 </header>
 <footer class="site-footer" th:fragment="footer">

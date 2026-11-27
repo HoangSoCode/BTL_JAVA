@@ -8,8 +8,8 @@ import org.springframework.boot.context.properties.bind.DefaultValue;
  */
 @ConfigurationProperties(prefix = "app.search")
 public record AppProperties(
-        @DefaultValue("21.2731") double defaultLat,
-        @DefaultValue("106.1946") double defaultLng,
+        @DefaultValue("20.9809") double defaultLat,
+        @DefaultValue("105.7874") double defaultLng,
         @DefaultValue("5") double defaultRadiusKm,
         @DefaultValue("50") double maxRadiusKm,
         @DefaultValue("9") int defaultPageSize,

@@ -54,7 +54,14 @@
         add('cuisine', els.cuisine.value);
         add('minPrice', els.minPrice.value);
         add('maxPrice', els.maxPrice.value);
-        add('minRating', els.minRating.value);
+        const ratingVal = els.minRating.value;
+        if (ratingVal) {
+            if (ratingVal.startsWith('max:')) {
+                p.set('maxRating', ratingVal.replace('max:', ''));
+            } else {
+                p.set('minRating', ratingVal);
+            }
+        }
         add('sort', els.sort.value);
         if (!els.noRadius.checked) add('radiusKm', els.radius.value);
         p.set('lat', state.loc.lat);

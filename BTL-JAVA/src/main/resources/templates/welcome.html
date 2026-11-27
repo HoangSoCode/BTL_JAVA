@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Chào mừng')}"></head>
+<body>
+
+<div th:replace="~{fragments/layout :: header}"></div>
+
+<main class="container welcome-wrap">
+    <div class="welcome-split card">
+        <div class="welcome-text">
+            <span class="welcome-badge"> Khám phá ẩm thực Hà Nội</span>
+            <h1>Hôm nay ăn gì? Để Ăngìxemđi gợi ý!</h1>
+            <p>Tìm kiếm hàng chục quán ngon quanh bạn theo đúng mức giá, khoảng cách và khẩu vị.</p>
+            <div class="welcome-actions">
+                <a th:href="@{/login}" class="btn btn-primary">Đăng nhập ngay</a>
+                <a th:href="@{/register}" class="btn btn-outline">Tạo tài khoản mới</a>
+            </div>
+        </div>
+
+        <div class="welcome-media">
+            <img src="/images/welcome.jpg" alt="Món ngon Hà Nội" class="welcome-img">
+        </div>
+    </div>
+</main>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+
+</body>
+</html>
