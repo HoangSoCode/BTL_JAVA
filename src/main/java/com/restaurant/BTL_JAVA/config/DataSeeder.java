@@ -11,6 +11,7 @@ import org.springframework.stereotype.Component;
 
 import com.restaurant.BTL_JAVA.entity.Restaurant;
 import com.restaurant.BTL_JAVA.repository.RestaurantRepository;
+import com.restaurant.BTL_JAVA.entity.MenuItem;
  
 /**
  * Nạp dữ liệu MẪU khi bảng rỗng: 36 nhà hàng tại Hà Nội (4 trang x 9 quán).
@@ -113,8 +114,7 @@ new Seed("Pizza Đế Mỏng Ý Napoli", "Món Âu", "68 Yên Ninh, Ba Đình", 
 new Seed("Buffet Nướng Nhật Yakimono", "Buffet", "27 Lê Văn Lương, Thanh Xuân", 260_000, 390_000, 4.7, 21.0065, 105.8058, "11:00 - 22:00", "Buffet nướng đường phố Nhật Bản, ba chỉ bò Mỹ, bạch tuộc sốt cay.", "/images/yakimono.jpg", "0912 345 636")
 );
  
-        List<Restaurant> entities = new java.util.ArrayList<>();
-        int i = 1;
+    List<Restaurant> entities = new java.util.ArrayList<>();
         for (Seed s : seeds) {
             Restaurant r = new Restaurant();
             r.setName(s.name());
@@ -129,11 +129,76 @@ new Seed("Buffet Nướng Nhật Yakimono", "Buffet", "27 Lê Văn Lương, Than
             r.setDescription(s.desc());
             r.setImageUrl(s.imageUrl());
             r.setPhone(s.phone());
+            r.setMenuItems(buildMenuFor(r));
             entities.add(r);
         }
- 
+
         repository.saveAll(entities);
-        log.info("Đã nạp {} nhà hàng mẫu tại Hà Nội", entities.size());
+        log.info("Đã nạp {} nhà hàng mẫu kèm thực đơn tại Hà Nội", entities.size());
+    }
+
+    private List<MenuItem> buildMenuFor(Restaurant r) {
+        long min = r.getPriceMin();
+        long max = r.getPriceMax();
+        long mid = ((min + max) / 2 / 5_000) * 5_000;
+        if (mid <= min) mid = min;
+        String c = r.getCuisine().toLowerCase();
+
+        if (c.contains("phở")) {
+            return List.of(
+                new MenuItem("Phở bò tái chín truyền thống", min, "Nước dùng ninh xương 12 tiếng, thịt bò tươi thái tay", r),
+                new MenuItem("Phở tái lăn / gầu giòn đặc biệt", mid, "Thịt bò xào lửa lớn thơm ngậy, nhiều hành hoa", r),
+                new MenuItem("Phở bát lớn thập cẩm + Trứng chần", max, "Đầy đủ tái, nạm, gầu, gân kèm 2 trứng gà ta", r),
+                new MenuItem("Quẩy nóng giòn (Đĩa)", 15_000L, "Quẩy chiên mới ăn kèm nước dùng phở", r)
+            );
+        } else if (c.contains("bún") || c.contains("miến") || c.contains("mì")) {
+            return List.of(
+                new MenuItem("Suất tiêu chuẩn đặc trưng quán", min, "Đầy đủ nguyên liệu tươi ngon trong ngày", r),
+                new MenuItem("Suất đầy đủ thập cẩm", mid, "Thêm topping đặc biệt, chả cốm / giò tai", r),
+                new MenuItem("Suất đặc biệt cỡ lớn", max, "Phần ăn thịnh soạn dành cho người sức ăn lớn", r),
+                new MenuItem("Trà đá / Trà tắc giải nhiệt", 10_000L, "Đồ uống mát lạnh dùng kèm", r)
+            );
+        } else if (c.contains("cơm")) {
+            return List.of(
+                new MenuItem("Suất cơm truyền thống", min, "Cơm dẻo nóng kèm món mặn, rau xào và canh", r),
+                new MenuItem("Cơm đặc biệt thập cẩm", mid, "Đầy đủ thịt, chả, trứng ốp la và dưa muối", r),
+                new MenuItem("Combo cơm + Đồ uống", max, "Suất cơm cỡ lớn kèm nước ngọt hoặc trà đào", r)
+            );
+        } else if (c.contains("lẩu") || c.contains("nướng") || c.contains("buffet")) {
+            return List.of(
+                new MenuItem("Set tiêu chuẩn (Theo người)", min, "Đầy đủ thịt nhúng/nướng, rau tươi và đồ ăn kèm", r),
+                new MenuItem("Set đặc biệt hải sản & bò Mỹ", mid, "Bổ sung ba chỉ bò Mỹ, tôm sú, mực tươi", r),
+                new MenuItem("Combo VIP nhóm 4 người", max, "Trọn gói khai vị, món chính và tráng miệng", r)
+            );
+        } else if (c.contains("hải sản")) {
+            return List.of(
+                new MenuItem("Ngao hấp sả ớt / Ốc luộc lá chanh", min, "Hải sản tươi sống trong ngày, nước chấm pha chuẩn vị", r),
+                new MenuItem("Tôm sú / Mực tươi nướng muối ớt", mid, "Chế biến nóng tại chỗ giữ trọn độ ngọt", r),
+                new MenuItem("Lẩu hải sản chua cay / Cua ghẹ hấp", max, "Phần lớn dành cho nhóm 2–4 người", r)
+            );
+        } else if (c.contains("cafe") || c.contains("ăn vặt") || c.contains("ăn sáng")) {
+            return List.of(
+                new MenuItem("Cà phê / Trà hoa quả đặc trưng", min, "Pha chế từ nguyên liệu tươi chọn lọc", r),
+                new MenuItem("Bánh ngọt thủ công / Đồ ăn nhẹ", mid, "Nướng mới mỗi ngày, vị ngọt thanh", r),
+                new MenuItem("Combo Brunch bánh & nước", max, "Phù hợp cho bữa sáng hoặc trà chiều thư giãn", r)
+            );
+        } else if (c.contains("nhật") || c.contains("hàn") || c.contains("âu") || c.contains("hoa")) {
+            return List.of(
+                new MenuItem("Món khai vị truyền thống", min, "Chuẩn bị tinh tế theo phong cách bản địa", r),
+                new MenuItem("Món chính đặc trưng của bếp trưởng", mid, "Món bán chạy nhất được thực khách yêu thích", r),
+                new MenuItem("Set thực đơn cao cấp trọn vị", max, "Trải nghiệm đầy đủ tinh hoa ẩm thực của nhà hàng", r)
+            );
+        } else if (c.contains("chay")) {
+            return List.of(
+                new MenuItem("Cơm / Bún chay thanh tịnh", min, "Chế biến từ rau củ hữu cơ và nấm tươi", r),
+                new MenuItem("Mẹt cuốn & Nem rán chay", mid, "Giòn rụm, chấm nước mắm chay đậm đà", r),
+                new MenuItem("Lẩu nấm chay thảo mộc", max, "Nước dùng ninh từ táo đỏ, kỷ tử và các loại nấm", r)
+            );
+        }
+        return List.of(
+            new MenuItem("Món đặc trưng tiêu chuẩn", min, "Hương vị truyền thống được nhiều thực khách lựa chọn", r),
+            new MenuItem("Suất đặc biệt đầy đủ", mid, "Phần ăn đầy đặn kèm đồ ăn phụ đặc sắc", r),
+            new MenuItem("Combo nhóm bạn / gia đình", max, "Tiết kiệm hơn khi đi từ 2–3 người", r)
+        );
     }
 }
- 
